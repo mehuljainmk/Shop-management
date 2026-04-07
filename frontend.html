@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShopMaster Pro — VAT 13%</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e1a;--surf:#111827;--card:#1a2235;--c2:#1f2d42;--bdr:#243047;--acc:#f59e0b;--grn:#10b981;--blu:#3b82f6;--red:#ef4444;--pur:#8b5cf6;--txt:#f1f5f9;--mut:#64748b;--m2:#94a3b8;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;}
+/* ── AUTH ── */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 40%,rgba(245,158,11,.08),transparent 60%),var(--bg);}
+.auth-box{background:var(--card);border:1px solid var(--bdr);border-radius:20px;padding:38px;width:420px;max-width:96vw;}
+.auth-logo{text-align:center;margin-bottom:26px;}
+.auth-logo h1{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--acc);}
+.auth-logo p{font-size:12.5px;color:var(--m2);margin-top:4px;}
+.auth-tabs{display:flex;background:var(--surf);border-radius:10px;padding:4px;margin-bottom:22px;gap:4px;}
+.atab{flex:1;text-align:center;padding:9px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--m2);transition:all .2s;}
+.atab.on{background:var(--acc);color:#000;}
+.aform{display:flex;flex-direction:column;gap:13px;}
+.aform input{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;color:var(--txt);padding:11px 13px;font-size:14px;font-family:'DM Sans',sans-serif;outline:none;width:100%;}
+.aform input:focus{border-color:var(--acc);}
+.abtn{background:var(--acc);color:#000;border:none;border-radius:10px;padding:13px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px;}
+.abtn:hover{background:#d97706;}
+.abtn:disabled{opacity:.5;cursor:not-allowed;}
+.aerr{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--red);padding:10px 13px;border-radius:8px;font-size:13px;}
+/* ── APP ── */
+.app{display:none;flex-direction:row;height:100vh;overflow:hidden;}
+.app.show{display:flex;}
+/* ── SIDEBAR ── */
+.sb{width:228px;min-width:228px;background:var(--surf);border-right:1px solid var(--bdr);display:flex;flex-direction:column;height:100vh;overflow-y:auto;}
+.sb-logo{padding:20px 17px;border-bottom:1px solid var(--bdr);}
+.sb-logo h1{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--acc);}
+.sb-logo p{font-size:11px;color:var(--m2);margin-top:2px;}
+.nb{padding:9px 10px 2px;}
+.nl{font-size:10px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:1px;padding:7px 8px 3px;}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;color:var(--m2);transition:all .15s;margin-bottom:2px;}
+.ni:hover{background:var(--card);color:var(--txt);}
+.ni.on{background:rgba(245,158,11,.13);color:var(--acc);}
+.ni .ic{font-size:14px;width:18px;text-align:center;}
+.sb-foot{margin-top:auto;padding:13px 15px;border-top:1px solid var(--bdr);}
+.sb-user{font-size:12.5px;font-weight:600;color:var(--m2);}
+.sb-shop{font-size:11px;color:var(--mut);margin-top:2px;}
+.api-row{display:flex;align-items:center;gap:5px;margin-top:7px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mut);}
+.dot.ok{background:var(--grn);}
+.dot.err{background:var(--red);}
+.api-row span{font-size:11px;color:var(--mut);}
+.logout{display:flex;align-items:center;gap:7px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:500;color:var(--red);margin-top:7px;transition:all .15s;}
+.logout:hover{background:rgba(239,68,68,.1);}
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:55px;background:var(--surf);border-bottom:1px solid var(--bdr);flex-shrink:0;}
+.ptitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;}
+.content{flex:1;overflow-y:auto;padding:20px 24px;}
+.page{display:none;}
+.page.on{display:block;}
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .15s;}
+.bp{background:var(--acc);color:#000;}.bp:hover{background:#d97706;}
+.bg2{background:var(--grn);color:#fff;}.bg2:hover{background:#059669;}
+.br{background:var(--red);color:#fff;}.br:hover{background:#dc2626;}
+.bgh{background:var(--card);color:var(--m2);border:1px solid var(--bdr);}.bgh:hover{color:var(--txt);}
+.bbl{background:var(--blu);color:#fff;}.bbl:hover{background:#2563eb;}
+.bsm{padding:4px 9px;font-size:11.5px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+/* ── STATS ── */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px;}
+.sc{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.y::before{background:var(--acc);}
+.sc.g::before{background:var(--grn);}
+.sc.b::before{background:var(--blu);}
+.sc.p::before{background:var(--pur);}
+.slbl{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.sval{font-family:'Syne',sans-serif;font-size:23px;font-weight:800;margin:4px 0 2px;}
+.ssub{font-size:11.5px;color:var(--m2);}
+/* ── TABLE ── */
+.tw{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.th{display:flex;align-items:center;justify-content:space-between;padding:13px 17px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;gap:8px;}
+.tt{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;}
+table{width:100%;border-collapse:collapse;}
+th{padding:10px 16px;font-size:10.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;text-align:left;background:var(--surf);border-bottom:1px solid var(--bdr);}
+td{padding:11px 16px;font-size:13px;border-bottom:1px solid var(--bdr);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.012);}
+.badge{display:inline-flex;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:600;}
+.bg-grn{background:rgba(16,185,129,.15);color:var(--grn);}
+.bg-yel{background:rgba(245,158,11,.15);color:var(--acc);}
+.bg-red{background:rgba(239,68,68,.15);color:var(--red);}
+.bg-blu{background:rgba(59,130,246,.15);color:var(--blu);}
+/* ── FORMS ── */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;}
+.fg4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:13px;}
+.fgp{display:flex;flex-direction:column;gap:5px;}
+.fgp.full{grid-column:1/-1;}
+label{font-size:11.5px;font-weight:600;color:var(--m2);}
+input,select,textarea{background:var(--surf);border:1px solid var(--bdr);border-radius:8px;color:var(--txt);padding:8px 11px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);}
+input[readonly]{opacity:.65;cursor:default;}
+select option{background:var(--surf);}
+textarea{resize:vertical;min-height:66px;}
+/* ── SEARCH ── */
+.sbox{display:flex;align-items:center;gap:7px;background:var(--surf);border:1px solid var(--bdr);border-radius:8px;padding:6px 10px;}
+.sbox input{background:none;border:none;color:var(--txt);font-size:13px;width:185px;outline:none;}
+/* ── MODAL ── */
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:1000;align-items:center;justify-content:center;padding:14px;}
+.mo.open{display:flex;}
+.md{background:var(--card);border:1px solid var(--bdr);border-radius:16px;width:640px;max-width:100%;max-height:92vh;overflow-y:auto;animation:mIn .2s ease;}
+.md.xl{width:900px;}
+@keyframes mIn{from{opacity:0;transform:scale(.97) translateY(10px);}to{opacity:1;transform:none;}}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--bdr);position:sticky;top:0;background:var(--card);z-index:1;}
+.mh h2{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+.mb{padding:20px;}
+.mf{display:flex;gap:9px;justify-content:flex-end;padding:13px 20px;border-top:1px solid var(--bdr);position:sticky;bottom:0;background:var(--card);}
+.xb{background:none;border:none;color:var(--mut);font-size:18px;cursor:pointer;padding:3px 7px;border-radius:5px;}
+.xb:hover{background:var(--c2);color:var(--txt);}
+/* ── BILLING ── */
+.bl{display:grid;grid-template-columns:1fr 315px;gap:16px;}
+.bi{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;}
+.bs{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;height:fit-content;position:sticky;top:0;}
+.sr{display:flex;justify-content:space-between;align-items:center;font-size:13px;}
+.sr.tot{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;border-top:1px solid var(--bdr);padding-top:10px;margin-top:2px;}
+.sr.tot span:last-child{color:var(--acc);}
+.slb{color:var(--m2);}
+.cr{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--bdr);}
+.cr:last-child{border-bottom:none;}
+.qc{display:flex;align-items:center;gap:5px;}
+.qc button{width:24px;height:24px;border-radius:6px;border:1px solid var(--bdr);background:var(--surf);color:var(--txt);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;}
+.qc button:hover{background:var(--c2);border-color:var(--acc);}
+.qv{font-family:'JetBrains Mono',monospace;font-size:13px;min-width:26px;text-align:center;}
+.pm{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.pc{border:2px solid var(--bdr);border-radius:9px;padding:8px 4px;cursor:pointer;text-align:center;transition:all .15s;}
+.pc:hover{border-color:var(--acc);}
+.pc.on{border-color:var(--acc);background:rgba(245,158,11,.08);}
+.pc .pi{font-size:18px;margin-bottom:2px;}
+.pc p{font-size:10px;font-weight:600;color:var(--m2);}
+/* ── DASH ── */
+.dg{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:20px;}
+.cc{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:17px;}
+.ct{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:13px;}
+.bc{display:flex;align-items:flex-end;gap:6px;height:100px;}
+.bw{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.bar{border-radius:3px 3px 0 0;width:100%;cursor:pointer;}
+.bar:hover{filter:brightness(1.15);}
+.bl2{font-size:10px;color:var(--mut);}
+.ql{display:flex;flex-direction:column;gap:9px;}
+.qi{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--surf);border-radius:8px;border:1px solid var(--bdr);}
+.ql2{font-size:12px;color:var(--m2);}
+.qv2{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;}
+/* FILTERS */
+.fb{display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap;}
+.fb input[type="date"]{background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:7px 10px;color:var(--txt);font-size:13px;outline:none;width:auto;}
+.fb select{background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:7px 10px;color:var(--txt);font-size:13px;outline:none;width:auto;}
+/* ALERTS */
+.alw{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.22);padding:10px 14px;border-radius:9px;font-size:13px;display:flex;gap:9px;margin-bottom:16px;}
+/* TOAST */
+.toast{position:fixed;bottom:20px;right:20px;padding:11px 17px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;animation:tI .25s ease;box-shadow:0 6px 24px rgba(0,0,0,.5);max-width:340px;}
+.toast.ok{background:var(--grn);color:#fff;}
+.toast.er{background:var(--red);color:#fff;}
+.toast.in{background:var(--blu);color:#fff;}
+@keyframes tI{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+/* LOADER */
+.lov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9998;}
+.lov.show{display:flex;}
+.lob{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:20px 28px;display:flex;align-items:center;gap:13px;font-size:13px;color:var(--m2);}
+.spin{width:17px;height:17px;border:2.5px solid rgba(255,255,255,.2);border-top-color:var(--acc);border-radius:50%;animation:sp .65s linear infinite;flex-shrink:0;}
+@keyframes sp{to{transform:rotate(360deg);}}
+/* MISC */
+.empty{text-align:center;padding:40px 20px;color:var(--mut);}
+.empty .ei{font-size:36px;margin-bottom:10px;}
+.empty p{font-size:13px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+.tc{color:var(--grn);}.tr{color:var(--red);}.tw2{color:var(--acc);}.tmut{color:var(--mut);}
+.mt4{margin-top:16px;}.mb4{margin-bottom:16px;}
+.pr{display:flex;gap:9px;align-items:center;padding:9px 13px;cursor:pointer;border-bottom:1px solid var(--bdr);transition:background .1s;}
+.pr:hover{background:var(--c2);}
+.pr:last-child{border-bottom:none;}
+.stl{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--m2);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--bdr);}
+/* EXCEL BANNER */
+.xbanner{background:linear-gradient(135deg,rgba(16,185,129,.1),rgba(59,130,246,.07));border:1px solid rgba(16,185,129,.22);border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.xbanner p{font-size:13px;color:var(--m2);}
+/* VAT BILL */
+.vatb{background:#fff;color:#111;padding:26px;border-radius:8px;font-family:'DM Sans',Arial,sans-serif;font-size:13px;}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px;}
+@media print{
+  .sb,.topbar,.mf,.fb,.no-print{display:none!important;}
+  .main{height:auto;overflow:visible;}
+  .content{padding:0;}
+  .vatb,.mo,.md{box-shadow:none!important;border-radius:0!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ AUTH SCREEN ═══════════ -->
+<div id="auth" class="auth-wrap">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <h1>🏪 ShopMaster Pro</h1>
+      <p>VAT @ 13% · PAN · Multi-User · Excel Export</p>
+    </div>
+    <div class="auth-tabs">
+      <div class="atab on" onclick="tab('login')">🔑 Login</div>
+      <div class="atab" onclick="tab('signup')">✨ Sign Up</div>
+    </div>
+    <div id="aerr" class="aerr" style="display:none;"></div>
+    <div id="t-login" class="aform">
+      <div><label>Email</label><input id="le" type="email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div><label>Password</label><input id="lp" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="abtn" onclick="doLogin()" id="btn-l">Login to Your Shop</button>
+    </div>
+    <div id="t-signup" class="aform" style="display:none;">
+      <div><label>Full Name</label><input id="sn" placeholder="e.g. Ramesh Sharma"></div>
+      <div><label>Email</label><input id="se" type="email" placeholder="your@email.com"></div>
+      <div><label>Password (min 6 chars)</label><input id="sp2" type="password" placeholder="Create a password" onkeydown="if(event.key==='Enter')doSignup()"></div>
+      <button class="abtn" onclick="doSignup()" id="btn-s">Create Account &amp; Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="lov" id="loader"><div class="lob"><div class="spin"></div><span id="ltxt">Loading…</span></div></div>
+
+<!-- ═══════════ APP ═══════════ -->
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sb">
+    <div class="sb-logo"><h1>🏪 ShopMaster Pro</h1><p>VAT 13% · Multi-User</p></div>
+    <div class="nb">
+      <div class="nl">Overview</div>
+      <div class="ni on" onclick="go('dashboard',this)"><span class="ic">📊</span>Dashboard</div>
+      <div class="nl">Operations</div>
+      <div class="ni" onclick="go('billing',this)"><span class="ic">🧾</span>New Bill / POS</div>
+      <div class="ni" onclick="go('sales',this)"><span class="ic">💰</span>Sales History</div>
+      <div class="ni" onclick="go('purchase',this)"><span class="ic">🛒</span>Purchases</div>
+      <div class="nl">Inventory</div>
+      <div class="ni" onclick="go('stock',this)"><span class="ic">📦</span>Stock / Inventory</div>
+      <div class="nl">People</div>
+      <div class="ni" onclick="go('customers',this)"><span class="ic">👥</span>Customers</div>
+      <div class="nl">Finance</div>
+      <div class="ni" onclick="go('vat',this)"><span class="ic">📋</span>VAT Report</div>
+      <div class="nl">Data</div>
+      <div class="ni" onclick="go('excel',this)"><span class="ic">📊</span>Excel Export</div>
+      <div class="nl">Config</div>
+      <div class="ni" onclick="go('settings',this)"><span class="ic">⚙️</span>Shop Settings</div>
+    </div>
+    <div class="sb-foot">
+      <div class="sb-user" id="sb-user">…</div>
+      <div class="sb-shop" id="sb-shop">Loading…</div>
+      <div class="api-row"><div class="dot" id="adot"></div><span id="atxt">Connecting…</span></div>
+      <div class="logout" onclick="doLogout()">🚪 Logout</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="ptitle" id="ptitle">Dashboard</span>
+      <span style="font-size:12px;color:var(--mut);" id="tdate"></span>
+    </div>
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page on" id="page-dashboard">
+        <div class="sg">
+          <div class="sc y"><div class="slbl">Today's Sales</div><div class="sval" id="d-t">₹0</div><div class="ssub" id="d-tc">0 bills</div></div>
+          <div class="sc g"><div class="slbl">This Month</div><div class="sval" id="d-m">₹0</div><div class="ssub" id="d-mc">0 bills</div></div>
+          <div class="sc b"><div class="slbl">Stock Value</div><div class="sval" id="d-s">₹0</div><div class="ssub" id="d-sc">0 products</div></div>
+          <div class="sc p"><div class="slbl">Today VAT (13%)</div><div class="sval" id="d-v">₹0</div><div class="ssub">Collected today</div></div>
+        </div>
+        <div id="low-al" class="alw" style="display:none;">⚠️ <div><strong>Low Stock:</strong> <span id="low-nm"></span></div></div>
+        <div class="dg">
+          <div class="cc"><div class="ct">📈 Last 7 Days Sales</div><div class="bc" id="wchart"></div></div>
+          <div class="cc"><div class="ct">📌 Quick Stats</div>
+            <div class="ql">
+              <div class="qi"><span class="ql2">Total Purchases</span><span class="qv2" id="qs-p">₹0</span></div>
+              <div class="qi"><span class="ql2">Low Stock Items</span><span class="qv2 tw2" id="qs-l">0</span></div>
+              <div class="qi"><span class="ql2">Out of Stock</span><span class="qv2 tr" id="qs-o">0</span></div>
+              <div class="qi"><span class="ql2">Month VAT (13%)</span><span class="qv2 tw2" id="qs-v">₹0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BILLING ── -->
+      <div class="page" id="page-billing">
+        <div class="bl">
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div class="fg3">
+              <div class="fgp"><label>Customer</label><select id="b-cust"><option value="">Walk-in Customer</option></select></div>
+              <div class="fgp"><label>Bill Date</label><input type="date" id="b-date" style="width:100%;"></div>
+              <div class="fgp"><label>Bill No.</label><input type="text" id="b-no" readonly></div>
+            </div>
+            <div class="bi">
+              <div style="padding:11px 13px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <span style="font-weight:600;font-size:13px;">🛍️ Add Products</span>
+                <div class="sbox"><span style="color:var(--mut);">🔍</span><input type="text" id="pq" placeholder="Search product name / code…" oninput="searchP(this.value)"></div>
+              </div>
+              <div id="pres" style="max-height:140px;overflow-y:auto;border-bottom:1px solid var(--bdr);"></div>
+              <div style="padding:8px 13px;border-bottom:1px solid var(--bdr);font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.5px;text-transform:uppercase;">Cart Items</div>
+              <div id="cart"></div>
+              <div style="padding:11px 13px;display:flex;gap:11px;">
+                <div class="fgp" style="width:130px;"><label>Discount %</label><input type="number" id="b-disc" value="0" min="0" max="100" oninput="calcT()"></div>
+                <div class="fgp" style="flex:1;"><label>Notes</label><input type="text" id="b-notes" placeholder="Optional bill note"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="bs">
+              <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;">💳 Summary</div>
+              <div class="sr"><span class="slb">Subtotal</span><span class="mono" id="s-sub">₹0.00</span></div>
+              <div class="sr"><span class="slb">Discount</span><span class="mono tr" id="s-dis">-₹0.00</span></div>
+              <div class="sr"><span class="slb">Taxable Amt</span><span class="mono" id="s-tax">₹0.00</span></div>
+              <div class="sr"><span class="slb">VAT (13%)</span><span class="mono tw2" id="s-vat">₹0.00</span></div>
+              <div class="sr tot"><span>TOTAL</span><span id="s-tot">₹0.00</span></div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--m2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px;">Payment Method</div>
+                <div class="pm">
+                  <div class="pc on" onclick="setP(this,'Cash')"><div class="pi">💵</div><p>Cash</p></div>
+                  <div class="pc" onclick="setP(this,'UPI')"><div class="pi">📱</div><p>UPI</p></div>
+                  <div class="pc" onclick="setP(this,'Card')"><div class="pi">💳</div><p>Card</p></div>
+                  <div class="pc" onclick="setP(this,'Credit')"><div class="pi">📒</div><p>Credit</p></div>
+                  <div class="pc" onclick="setP(this,'Cheque')"><div class="pi">🏦</div><p>Cheque</p></div>
+                </div>
+              </div>
+              <div class="fgp"><label>Amount Received (₹)</label><input type="number" id="b-recv" placeholder="Cash received" oninput="calcChg()"></div>
+              <div class="sr"><span class="slb">Change</span><span class="mono tc" id="s-chg">₹0.00</span></div>
+              <button class="btn bg2" style="width:100%;justify-content:center;padding:10px;" onclick="saveBill()" id="btn-sb">✅ Save &amp; Print Bill</button>
+              <button class="btn bgh" style="width:100%;justify-content:center;" onclick="clearBill()">🗑️ Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SALES ── -->
+      <div class="page" id="page-sales">
+        <div class="fb">
+          <div class="sbox"><span style="color:var(--mut);">🔍</span><input type="text" id="sq" placeholder="Bill no / customer…" oninput="loadSales()"></div>
+          <input type="date" id="sf" onchange="loadSales()">
+          <input type="date" id="st" onchange="loadSales()">
+          <select id="sp" onchange="loadSales()"><option value="">All Payments</option><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option><option>Cheque</option></select>
+          <span id="sinfo" style="font-size:12px;color:var(--m2);margin-left:auto;"></span>
+        </div>
+        <div class="tw">
+          <div class="th"><span class="tt">📄 Sales / Bills</span></div>
+          <table><thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>PAN</th><th>Items</th><th>Discount</th><th>VAT 13%</th><th>Total</th><th>Payment</th><th>Actions</th></tr></thead>
+          <tbody id="stb"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── PURCHASE ── -->
+      <div class="page" id="page-purchase">
+        <div class="fb">
+          <div class="sbox"><span style="color:var(--mut);">🔍</span><input type="text" id="purq" placeholder="Supplier / product…" oninput="loadPur()"></div>
+          <input type="date" id="purf" onchange="loadPur()">
+          <input type="date" id="purt" onchange="loadPur()">
+          <button class="btn bp" style="margin-left:auto;" onclick="openPurM()">+ Add Purchase</button>
+        </div>
+        <div class="tw">
+          <div class="th"><span class="tt">🛒 Purchases</span><span id="purinfo" style="font-size:12px;color:var(--m2);"></span></div>
+          <table><thead><tr><th>Date</th><th>Supplier</th><th>Supplier PAN</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>VAT%</th><th>Total</th><th>Invoice</th><th>Action</th></tr></thead>
+          <tbody id="purtb"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── STOCK ── -->
+      <div class="page" id="page-stock">
+        <div class="fb">
+          <div class="sbox"><span style="color:var(--mut);">🔍</span><input type="text" id="stq" placeholder="Name / code…" oninput="loadStock()"></div>
+          <select id="sts" onchange="loadStock()"><option value="">All Status</option><option value="low_stock">Low Stock</option><option value="out_of_stock">Out of Stock</option></select>
+          <button class="btn bp" style="margin-left:auto;" onclick="openProdM()">+ Add Product</button>
+        </div>
+        <div class="tw">
+          <div class="th"><span class="tt">📦 Inventory</span></div>
+          <table><thead><tr><th>Code</th><th>Product</th><th>Category</th><th>MRP</th><th>Sale Price</th><th>VAT%</th><th>Stock</th><th>Min</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="sttb"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── CUSTOMERS ── -->
+      <div class="page" id="page-customers">
+        <div class="fb">
+          <div class="sbox"><span style="color:var(--mut);">🔍</span><input type="text" id="custq" placeholder="Name / phone / email…" oninput="loadCust()"></div>
+          <button class="btn bp" style="margin-left:auto;" onclick="openCustM()">+ Add Customer</button>
+        </div>
+        <div class="tw">
+          <div class="th"><span class="tt">👥 Customers</span></div>
+          <table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>City</th><th>PAN Number</th><th>VAT Reg No</th><th>Actions</th></tr></thead>
+          <tbody id="custtb"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── VAT REPORT ── -->
+      <div class="page" id="page-vat">
+        <div class="fb">
+          <div class="fgp"><label>From</label><input type="date" id="vf" onchange="loadVAT()" style="width:auto;"></div>
+          <div class="fgp"><label>To</label><input type="date" id="vt" onchange="loadVAT()" style="width:auto;"></div>
+          <button class="btn bp" style="align-self:flex-end;" onclick="printVATReport()">🖨️ Print VAT Report</button>
+        </div>
+        <div class="sg" style="grid-template-columns:repeat(3,1fr);">
+          <div class="sc y"><div class="slbl">Taxable Sales</div><div class="sval" id="vt-tax">₹0</div></div>
+          <div class="sc g"><div class="slbl">VAT 13% Collected</div><div class="sval" id="vt-vat">₹0</div></div>
+          <div class="sc b"><div class="slbl">Total Sales</div><div class="sval" id="vt-tot">₹0</div><div class="ssub" id="vt-cnt"></div></div>
+        </div>
+        <div class="tw mt4">
+          <div class="th"><span class="tt">📋 VAT Transactions (13%)</span></div>
+          <table><thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>PAN</th><th>Taxable</th><th>VAT 13%</th><th>Grand Total</th><th>Payment</th><th>Action</th></tr></thead>
+          <tbody id="vattb"></tbody></table>
+        </div>
+      </div>
+
+      <!-- ── EXCEL ── -->
+      <div class="page" id="page-excel">
+        <div class="xbanner">
+          <div>
+            <strong style="color:var(--grn);">📊 Your Shop Excel File — Auto-Synced</strong>
+            <p style="margin-top:6px;">Every add/delete from the app is instantly reflected in your Excel. Download anytime.</p>
+          </div>
+          <button class="btn bg2" style="font-size:14px;padding:10px 20px;" onclick="dlExcel()">⬇️ Download Excel</button>
+        </div>
+        <div class="sg" style="grid-template-columns:repeat(3,1fr);">
+          <div class="sc g"><div class="slbl">Products Sheet</div><div class="sval" style="font-size:15px;">📦</div><div class="ssub">Code, Name, MRP, Sale Price, VAT%, Stock</div></div>
+          <div class="sc b"><div class="slbl">Customers Sheet</div><div class="sval" style="font-size:15px;">👥</div><div class="ssub">Name, Phone, PAN Number, VAT Reg No</div></div>
+          <div class="sc y"><div class="slbl">Sales Sheet</div><div class="sval" style="font-size:15px;">💰</div><div class="ssub">Bill No, Date, Customer PAN, VAT 13%</div></div>
+          <div class="sc p"><div class="slbl">Sale Items Sheet</div><div class="sval" style="font-size:15px;">🧾</div><div class="ssub">Line-by-line product detail per bill</div></div>
+          <div class="sc y"><div class="slbl">Purchases Sheet</div><div class="sval" style="font-size:15px;">🛒</div><div class="ssub">Supplier, PAN, VAT, invoice tracking</div></div>
+          <div class="sc b"><div class="slbl">VAT Report Sheet</div><div class="sval" style="font-size:15px;">📋</div><div class="ssub">Taxable Amt, VAT 13%, Grand Total</div></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px;margin-top:4px;">
+          <div class="stl">How it works</div>
+          <div style="font-size:13px;color:var(--m2);line-height:1.9;">
+            ✅ Add a product → appears in <strong style="color:var(--txt);">Products</strong> sheet instantly<br>
+            ✅ Delete a product → removed from sheet<br>
+            ✅ Save a bill → <strong style="color:var(--txt);">Sales</strong>, <strong style="color:var(--txt);">Sale_Items</strong> &amp; <strong style="color:var(--txt);">VAT_Report</strong> sheets update<br>
+            ✅ Record a purchase → <strong style="color:var(--txt);">Purchases</strong> sheet updates + stock adjusts<br>
+            ✅ Add a customer → appears in <strong style="color:var(--txt);">Customers</strong> sheet<br>
+            ✅ Each user has their <strong style="color:var(--txt);">own private Excel file</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── SETTINGS ── -->
+      <div class="page" id="page-settings">
+        <div style="max-width:700px;display:flex;flex-direction:column;gap:16px;">
+          <div class="tw"><div class="th"><span class="tt">🏪 Shop / Business Details</span></div><div style="padding:18px;">
+            <div class="fg">
+              <div class="fgp full"><label>Shop / Business Name *</label><input id="ss-nm" placeholder="e.g. Sharma General Store"></div>
+              <div class="fgp full"><label>Owner / Proprietor Name</label><input id="ss-ow" placeholder="Owner full name"></div>
+              <div class="fgp full"><label>Address Line 1</label><input id="ss-a1" placeholder="Street, Area, Locality"></div>
+              <div class="fgp full"><label>Address Line 2</label><input id="ss-a2" placeholder="Landmark (optional)"></div>
+              <div class="fgp"><label>City</label><input id="ss-ct" placeholder="City"></div>
+              <div class="fgp"><label>State</label><input id="ss-st" placeholder="State"></div>
+              <div class="fgp"><label>PIN Code</label><input id="ss-pn" placeholder="400001"></div>
+              <div class="fgp"><label>Phone</label><input id="ss-ph" placeholder="+91 98765 43210"></div>
+              <div class="fgp"><label>Alt Phone</label><input id="ss-ap" placeholder="Optional"></div>
+              <div class="fgp"><label>Email</label><input id="ss-em" type="email" placeholder="shop@email.com"></div>
+              <div class="fgp"><label>Website</label><input id="ss-wb" placeholder="www.myshop.com"></div>
+            </div>
+          </div></div>
+          <div class="tw"><div class="th"><span class="tt">🧾 VAT / Tax &amp; Billing</span></div><div style="padding:18px;">
+            <div class="fg">
+              <div class="fgp"><label>PAN Number</label><input id="ss-pan" placeholder="ABCDE1234F"></div>
+              <div class="fgp"><label>VAT Registration No.</label><input id="ss-vr" placeholder="VAT Reg number"></div>
+              <div class="fgp"><label>Default VAT Rate (%) <span style="color:var(--acc);">— set to 13</span></label><input id="ss-vat" type="number" min="0" max="100" placeholder="13"></div>
+              <div class="fgp"><label>Bill Prefix</label><input id="ss-pre" placeholder="BILL"></div>
+              <div class="fgp full"><label>Bill Footer Message</label><textarea id="ss-ft" placeholder="Thank you for shopping with us!"></textarea></div>
+            </div>
+          </div></div>
+          <div class="tw"><div class="th"><span class="tt">🏦 Bank &amp; Payment Details</span></div><div style="padding:18px;">
+            <div class="fg">
+              <div class="fgp"><label>Bank Name</label><input id="ss-bn" placeholder="State Bank of India"></div>
+              <div class="fgp"><label>Account Number</label><input id="ss-ac" placeholder="Account number"></div>
+              <div class="fgp"><label>IFSC Code</label><input id="ss-if" placeholder="SBIN0001234"></div>
+              <div class="fgp"><label>UPI ID</label><input id="ss-up" placeholder="shopname@upi"></div>
+            </div>
+          </div></div>
+          <button class="btn bg2" style="padding:11px 26px;font-size:14px;" onclick="saveSettings()">💾 Save All Settings</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MODALS ═══════════ -->
+
+<!-- Product Modal -->
+<div class="mo" id="m-prod">
+  <div class="md">
+    <div class="mh"><h2 id="pm-ttl">➕ Add Product</h2><button class="xb" onclick="closeM('m-prod')">✕</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgp"><label>Product Code / SKU</label><input id="pm-c" placeholder="Auto-generated if blank"></div>
+        <div class="fgp"><label>Category</label><input id="pm-cat" placeholder="e.g. Groceries"></div>
+        <div class="fgp full"><label>Product Name *</label><input id="pm-n" placeholder="Full product name"></div>
+        <div class="fgp"><label>MRP (₹)</label><input type="number" id="pm-m" min="0" placeholder="Max retail price"></div>
+        <div class="fgp"><label>Sale Price (₹) *</label><input type="number" id="pm-p" min="0" placeholder="Your selling price"></div>
+        <div class="fgp"><label>Purchase / Cost Price (₹)</label><input type="number" id="pm-cp" min="0" placeholder="Cost price"></div>
+        <div class="fgp"><label>VAT Rate (%) <span style="color:var(--acc);">default 13</span></label><input type="number" id="pm-v" min="0" placeholder="13"></div>
+        <div class="fgp"><label>Current Stock (Qty)</label><input type="number" id="pm-s" min="0" placeholder="0"></div>
+        <div class="fgp"><label>Unit</label><select id="pm-u"><option>Pcs</option><option>Kg</option><option>Gm</option><option>Ltr</option><option>Ml</option><option>Box</option><option>Dozen</option><option>Meter</option><option>Feet</option><option>Pack</option></select></div>
+        <div class="fgp"><label>Min Stock Alert</label><input type="number" id="pm-ms" min="0" placeholder="5"></div>
+        <div class="fgp"><label>Supplier Name</label><input id="pm-sup" placeholder="Supplier name"></div>
+        <div class="fgp"><label>Barcode</label><input id="pm-bar" placeholder="Optional"></div>
+        <div class="fgp full"><label>Description</label><textarea id="pm-d" placeholder="Optional description"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bgh" onclick="closeM('m-prod')">Cancel</button>
+      <button class="btn bp" onclick="saveProd()" id="btn-sp">💾 Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- Customer Modal -->
+<div class="mo" id="m-cust">
+  <div class="md">
+    <div class="mh"><h2 id="cm-ttl">👤 Add Customer</h2><button class="xb" onclick="closeM('m-cust')">✕</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgp full"><label>Full Name *</label><input id="cm-n" placeholder="Customer full name"></div>
+        <div class="fgp"><label>Phone</label><input id="cm-p" placeholder="+91 98765 43210"></div>
+        <div class="fgp"><label>Alt Phone</label><input id="cm-ap" placeholder="Optional"></div>
+        <div class="fgp"><label>Email</label><input id="cm-e" type="email" placeholder="email@example.com"></div>
+        <div class="fgp full"><label>Address</label><textarea id="cm-ad" placeholder="Full address"></textarea></div>
+        <div class="fgp"><label>City</label><input id="cm-ct" placeholder="City"></div>
+        <div class="fgp"><label>State</label><input id="cm-st" placeholder="State"></div>
+        <div class="fgp"><label>PIN Code</label><input id="cm-pn" placeholder="PIN Code"></div>
+        <div class="fgp"><label>PAN Number</label><input id="cm-pan" placeholder="ABCDE1234F"></div>
+        <div class="fgp"><label>VAT Reg No (if business)</label><input id="cm-vr" placeholder="VAT Registration No."></div>
+        <div class="fgp full"><label>Notes</label><textarea id="cm-nt" placeholder="Notes about customer"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bgh" onclick="closeM('m-cust')">Cancel</button>
+      <button class="btn bp" onclick="saveCust()">💾 Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase Modal -->
+<div class="mo" id="m-pur">
+  <div class="md">
+    <div class="mh"><h2>🛒 Record Purchase</h2><button class="xb" onclick="closeM('m-pur')">✕</button></div>
+    <div class="mb">
+      <div class="fg">
+        <div class="fgp"><label>Purchase Date</label><input type="date" id="pu-dt" style="width:100%;"></div>
+        <div class="fgp"><label>Invoice No.</label><input id="pu-inv" placeholder="Supplier invoice no."></div>
+        <div class="fgp"><label>Supplier Name *</label><input id="pu-sup" placeholder="Supplier / vendor name"></div>
+        <div class="fgp"><label>Supplier PAN</label><input id="pu-pan" placeholder="Supplier PAN number"></div>
+        <div class="fgp full"><label>Product *</label><select id="pu-pr"></select></div>
+        <div class="fgp"><label>Quantity *</label><input type="number" id="pu-q" min="1" placeholder="0" oninput="calcPT()"></div>
+        <div class="fgp"><label>Unit Purchase Price (₹) *</label><input type="number" id="pu-p" min="0" placeholder="0.00" oninput="calcPT()"></div>
+        <div class="fgp"><label>VAT Rate (%) <span style="color:var(--acc);">default 13</span></label><input type="number" id="pu-v" min="0" placeholder="13" oninput="calcPT()"></div>
+        <div class="fgp"><label>Total Amount (₹)</label><input type="number" id="pu-tot" readonly placeholder="Auto calculated"></div>
+        <div class="fgp"><label>Payment Method</label><select id="pu-pay"><option>Cash</option><option>UPI</option><option>Card</option><option>Credit</option><option>Cheque</option></select></div>
+        <div class="fgp full"><label>Notes</label><textarea id="pu-nt" placeholder="Optional notes"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bgh" onclick="closeM('m-pur')">Cancel</button>
+      <button class="btn bp" onclick="savePur()">💾 Save Purchase</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bill View Modal -->
+<div class="mo" id="m-bill">
+  <div class="md xl">
+    <div class="mh no-print"><h2 id="bill-ttl">🧾 Tax Invoice</h2><button class="xb" onclick="closeM('m-bill')">✕</button></div>
+    <div class="mb" id="bill-body"></div>
+    <div class="mf no-print">
+      <button class="btn bgh" onclick="closeM('m-bill')">Close</button>
+      <button class="btn bbl" onclick="printRegBill()">🖨️ Print Bill</button>
+      <button class="btn bp" onclick="printVATBill()">📋 Print VAT Bill</button>
+    </div>
+  </div>
+</div>
+
+<!-- VAT Bill Modal -->
+<div class="mo" id="m-vatbill">
+  <div class="md xl">
+    <div class="mh no-print"><h2>📋 VAT Tax Invoice (13%)</h2><button class="xb" onclick="closeM('m-vatbill')">✕</button></div>
+    <div class="mb" id="vatbill-body"></div>
+    <div class="mf no-print">
+      <button class="btn bgh" onclick="closeM('m-vatbill')">Close</button>
+      <button class="btn bp" onclick="doPrintVATBill()">🖨️ Print VAT Invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ JAVASCRIPT ═══════════ -->
+<script>
+'use strict';
+let TK = localStorage.getItem('smp_tk') || '';
+let USR = JSON.parse(localStorage.getItem('smp_usr') || 'null');
+let SHOP = {};
+let cart = [], payM = 'Cash', ePId = null, eCId = null, curBill = null;
+
+const $ = id => document.getElementById(id);
+const fmt = n => '₹' + (parseFloat(n)||0).toFixed(2);
+const tod = () => new Date().toISOString().split('T')[0];
+const fmtD = d => { if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); };
+const escQ = s => (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+const VAT_RATE = 13;
+
+function toast(msg, type='ok'){
+  const el = document.createElement('div');
+  el.className = `toast ${type}`; el.textContent = msg;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 3400);
+}
+function showL(m='Loading…'){$('loader').classList.add('show');$('ltxt').textContent=m;}
+function hideL(){$('loader').classList.remove('show');}
+function openM(id){$(id).classList.add('open');}
+function closeM(id){$(id).classList.remove('open');}
+
+async function api(path, opts={}){
+  const res = await fetch('/api'+path,{
+    headers:{'Content-Type':'application/json',...(TK?{'Authorization':'Bearer '+TK}:{})},
+    ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined,
+  });
+  const d = await res.json();
+  if(!res.ok) throw new Error(d.detail || d.message || 'Error');
+  return d;
+}
+
+/* ── AUTH ── */
+function tab(t){
+  $('t-login').style.display = t==='login'?'flex':'none';
+  $('t-signup').style.display = t==='signup'?'flex':'none';
+  document.querySelectorAll('.atab').forEach((el,i)=>el.classList.toggle('on',(i===0&&t==='login')||(i===1&&t==='signup')));
+  $('aerr').style.display='none';
+}
+async function doLogin(){
+  const e=$('le').value.trim(), p=$('lp').value;
+  if(!e||!p){showErr('Enter email and password.');return;}
+  const btn=$('btn-l'); btn.disabled=true; btn.textContent='Logging in…';
+  try{
+    const fd=new URLSearchParams({username:e,password:p});
+    const r=await fetch('/api/auth/login',{method:'POST',body:fd});
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.detail||'Login failed');
+    TK=d.access_token; USR=d.user;
+    localStorage.setItem('smp_tk',TK); localStorage.setItem('smp_usr',JSON.stringify(USR));
+    startApp();
+  }catch(err){showErr(err.message);}
+  finally{btn.disabled=false; btn.textContent='Login to Your Shop';}
+}
+async function doSignup(){
+  const n=$('sn').value.trim(), e=$('se').value.trim(), p=$('sp2').value;
+  if(!n||!e||!p){showErr('All fields required.');return;}
+  if(p.length<6){showErr('Password must be at least 6 characters.');return;}
+  const btn=$('btn-s'); btn.disabled=true; btn.textContent='Creating…';
+  try{
+    const d=await api('/auth/signup',{method:'POST',body:{name:n,email:e,password:p}});
+    TK=d.access_token; USR=d.user;
+    localStorage.setItem('smp_tk',TK); localStorage.setItem('smp_usr',JSON.stringify(USR));
+    startApp();
+  }catch(err){showErr(err.message);}
+  finally{btn.disabled=false; btn.textContent='Create Account & Start';}
+}
+function showErr(m){const el=$('aerr');el.textContent=m;el.style.display='block';}
+function doLogout(){
+  TK=''; USR=null; localStorage.removeItem('smp_tk'); localStorage.removeItem('smp_usr');
+  $('app').classList.remove('show'); $('auth').style.display='flex'; tab('login');
+}
+
+/* ── START APP ── */
+async function startApp(){
+  $('auth').style.display='none'; $('app').classList.add('show');
+  $('tdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.querySelectorAll('.mo').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+  await checkAPI();
+  try{SHOP=await api('/settings');updateSB();}catch(e){}
+  if(USR) $('sb-user').textContent=USR.name||USR.email;
+  loadDashboard();
+}
+async function checkAPI(){
+  try{await api('/health');$('adot').className='dot ok';$('atxt').textContent='Connected';}
+  catch(e){$('adot').className='dot err';$('atxt').textContent='Not Connected';}
+}
+function updateSB(){$('sb-shop').textContent=SHOP.shop_name||'My Shop';}
+
+/* ── NAVIGATION ── */
+const TITLES={dashboard:'Dashboard',billing:'New Bill / POS',sales:'Sales History',purchase:'Purchases',stock:'Stock & Inventory',customers:'Customers',vat:'VAT Report (13%)',excel:'Excel Export',settings:'Shop Settings'};
+const LOADS={dashboard:loadDashboard,billing:initBilling,sales:loadSales,purchase:loadPur,stock:loadStock,customers:loadCust,vat:initVAT,excel:()=>{},settings:loadSettings};
+function go(pg,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  $('page-'+pg).classList.add('on');
+  $('ptitle').textContent=TITLES[pg]||pg;
+  if(el)el.classList.add('on');
+  if(LOADS[pg])LOADS[pg]();
+}
+
+/* ── SETTINGS ── */
+async function loadSettings(){
+  try{
+    const s=await api('/settings'); SHOP=s;
+    $('ss-nm').value=s.shop_name||''; $('ss-ow').value=s.owner_name||'';
+    $('ss-a1').value=s.address1||''; $('ss-a2').value=s.address2||'';
+    $('ss-ct').value=s.city||''; $('ss-st').value=s.state||'';
+    $('ss-pn').value=s.pin_code||''; $('ss-ph').value=s.phone||'';
+    $('ss-ap').value=s.alt_phone||''; $('ss-em').value=s.email||'';
+    $('ss-wb').value=s.website||''; $('ss-pan').value=s.pan_number||'';
+    $('ss-vr').value=s.vat_reg_no||''; $('ss-vat').value=s.default_vat??VAT_RATE;
+    $('ss-pre').value=s.bill_prefix||'BILL'; $('ss-ft').value=s.bill_footer||'';
+    $('ss-bn').value=s.bank_name||''; $('ss-ac').value=s.account_no||'';
+    $('ss-if').value=s.ifsc_code||''; $('ss-up').value=s.upi_id||'';
+  }catch(e){toast('Failed to load settings','er');}
+}
+async function saveSettings(){
+  if(!$('ss-nm').value.trim()){toast('Shop name required','er');return;}
+  showL('Saving…');
+  try{
+    SHOP=await api('/settings',{method:'PUT',body:{
+      shop_name:$('ss-nm').value,owner_name:$('ss-ow').value,address1:$('ss-a1').value,
+      address2:$('ss-a2').value,city:$('ss-ct').value,state:$('ss-st').value,
+      pin_code:$('ss-pn').value,phone:$('ss-ph').value,alt_phone:$('ss-ap').value,
+      email:$('ss-em').value,website:$('ss-wb').value,pan_number:$('ss-pan').value,
+      vat_reg_no:$('ss-vr').value,default_vat:parseFloat($('ss-vat').value)||VAT_RATE,
+      bill_prefix:$('ss-pre').value||'BILL',bill_footer:$('ss-ft').value,
+      bank_name:$('ss-bn').value,account_no:$('ss-ac').value,
+      ifsc_code:$('ss-if').value,upi_id:$('ss-up').value,
+    }});
+    updateSB(); toast('✅ Settings saved!');
+  }catch(e){toast(e.message,'er');}
+  finally{hideL();}
+}
+
+/* ── DASHBOARD ── */
+async function loadDashboard(){
+  showL('Loading…');
+  try{
+    const r=await api('/reports/dashboard');
+    $('d-t').textContent=fmt(r.today.total); $('d-tc').textContent=r.today.count+' bills';
+    $('d-m').textContent=fmt(r.month.total); $('d-mc').textContent=r.month.count+' bills';
+    $('d-s').textContent=fmt(r.stock.value); $('d-sc').textContent=r.stock.total_products+' products';
+    $('d-v').textContent=fmt(r.today.vat);
+    $('qs-p').textContent=fmt(r.purchases.total); $('qs-l').textContent=r.stock.low_stock;
+    $('qs-o').textContent=r.stock.out_of_stock; $('qs-v').textContent=fmt(r.month.vat);
+    const low=r.stock.low_stock_items||[];
+    if(low.length||r.stock.out_of_stock>0){
+      $('low-al').style.display='flex';
+      $('low-nm').textContent=low.map(p=>`${p.name}(${p.stock} left)`).join(' · ');
+    }else{$('low-al').style.display='none';}
+    const COLS=['#f59e0b','#10b981','#3b82f6','#8b5cf6','#ef4444','#f59e0b','#10b981'];
+    const mx=Math.max(...r.week_chart.map(d=>d.total),1);
+    $('wchart').innerHTML=r.week_chart.map((d,i)=>`<div class="bw"><div class="bar" style="height:${Math.max(4,d.total/mx*95)}px;background:${COLS[i]};opacity:${d.total?1:.2};" title="${fmt(d.total)}"></div><span class="bl2">${d.day}</span></div>`).join('');
+  }catch(e){toast('Dashboard error','er');}
+  finally{hideL();}
+}
+
+/* ── PRODUCTS / STOCK ── */
+async function loadStock(){
+  const q=$('stq').value, st=$('sts').value;
+  try{
+    const data=await api(`/products?search=${encodeURIComponent(q)}&status=${st}`);
+    const tb=$('sttb');
+    if(!data.length){tb.innerHTML=`<tr><td colspan="10"><div class="empty"><div class="ei">📦</div><p>No products. Click "+ Add Product".</p></div></td></tr>`;return;}
+    tb.innerHTML=data.map(p=>{
+      const badge=p.stock<=0?'<span class="badge bg-red">Out of Stock</span>':p.stock<=p.min_stock?'<span class="badge bg-yel">Low Stock</span>':'<span class="badge bg-grn">In Stock</span>';
+      return `<tr><td class="mono" style="font-size:11px;">${p.code}</td><td><div style="font-weight:600;">${p.name}</div></td><td>${p.category||'—'}</td><td class="mono">${fmt(p.mrp)}</td><td class="mono tc" style="font-weight:600;">${fmt(p.sale_price)}</td><td>${p.vat_rate}%</td><td class="mono ${p.stock<=p.min_stock?'tr':''}" style="font-weight:600;">${p.stock} ${p.unit}</td><td>${p.min_stock}</td><td>${badge}</td><td style="white-space:nowrap;"><button class="btn bgh bsm" onclick="editProd('${p.id}')">✏️</button><button class="btn br bsm" style="margin-left:3px;" onclick="delProd('${p.id}','${escQ(p.name)}')">🗑️</button></td></tr>`;
+    }).join('');
+  }catch(e){toast('Failed to load products','er');}
+}
+function openProdM(){ePId=null;$('pm-ttl').textContent='➕ Add Product';['pm-c','pm-cat','pm-n','pm-m','pm-p','pm-cp','pm-s','pm-ms','pm-sup','pm-bar','pm-d'].forEach(id=>$(id).value='');$('pm-v').value=VAT_RATE;$('pm-u').value='Pcs';openM('m-prod');}
+async function editProd(id){
+  try{
+    const p=await api(`/products/${id}`); ePId=id; $('pm-ttl').textContent='✏️ Edit Product';
+    $('pm-c').value=p.code||'';$('pm-n').value=p.name||'';$('pm-cat').value=p.category||'';
+    $('pm-m').value=p.mrp||'';$('pm-p').value=p.sale_price||'';$('pm-cp').value=p.purchase_price||'';
+    $('pm-v').value=p.vat_rate??VAT_RATE;$('pm-s').value=p.stock??0;$('pm-u').value=p.unit||'Pcs';
+    $('pm-ms').value=p.min_stock||5;$('pm-sup').value=p.supplier||'';
+    $('pm-bar').value=p.barcode||'';$('pm-d').value=p.description||''; openM('m-prod');
+  }catch(e){toast('Failed','er');}
+}
+async function saveProd(){
+  const name=$('pm-n').value.trim(), price=parseFloat($('pm-p').value);
+  if(!name){toast('Name required','er');return;} if(!price){toast('Sale price required','er');return;}
+  const btn=$('btn-sp'); btn.disabled=true; btn.innerHTML='<div class="spin"></div>';
+  try{
+    const body={name,sale_price:price,code:$('pm-c').value.trim()||undefined,category:$('pm-cat').value.trim(),mrp:parseFloat($('pm-m').value)||price,purchase_price:parseFloat($('pm-cp').value)||0,vat_rate:parseFloat($('pm-v').value)??VAT_RATE,stock:parseFloat($('pm-s').value)||0,unit:$('pm-u').value,min_stock:parseFloat($('pm-ms').value)||5,supplier:$('pm-sup').value.trim(),barcode:$('pm-bar').value.trim(),description:$('pm-d').value.trim()};
+    ePId ? await api(`/products/${ePId}`,{method:'PUT',body}) : await api('/products',{method:'POST',body});
+    toast('✅ Product saved!'); closeM('m-prod'); loadStock();
+  }catch(e){toast(e.message,'er');}
+  finally{btn.disabled=false;btn.innerHTML='💾 Save Product';}
+}
+async function delProd(id,name){
+  if(!confirm(`Delete "${name}"?`))return;
+  try{await api(`/products/${id}`,{method:'DELETE'});toast('Deleted');loadStock();}
+  catch(e){toast(e.message,'er');}
+}
+
+/* ── CUSTOMERS ── */
+async function loadCust(){
+  const q=$('custq').value;
+  try{
+    const data=await api(`/customers?search=${encodeURIComponent(q)}`);
+    const tb=$('custtb');
+    if(!data.length){tb.innerHTML=`<tr><td colspan="7"><div class="empty"><div class="ei">👥</div><p>No customers yet.</p></div></td></tr>`;return;}
+    tb.innerHTML=data.map(c=>`<tr><td><div style="font-weight:600;">${c.name}</div></td><td>${c.phone||'—'}</td><td>${c.email||'—'}</td><td>${c.city||'—'}</td><td class="mono" style="font-size:12px;">${c.pan_number||'—'}</td><td class="mono" style="font-size:12px;">${c.vat_reg_no||'—'}</td><td><button class="btn bgh bsm" onclick="editCust('${c.id}')">✏️</button><button class="btn br bsm" style="margin-left:3px;" onclick="delCust('${c.id}','${escQ(c.name)}')">🗑️</button></td></tr>`).join('');
+  }catch(e){toast('Failed','er');}
+}
+function openCustM(){eCId=null;$('cm-ttl').textContent='👤 Add Customer';['cm-n','cm-p','cm-ap','cm-e','cm-ad','cm-ct','cm-st','cm-pn','cm-pan','cm-vr','cm-nt'].forEach(id=>$(id).value='');openM('m-cust');}
+async function editCust(id){
+  try{
+    const c=await api(`/customers/${id}`); eCId=id; $('cm-ttl').textContent='✏️ Edit Customer';
+    $('cm-n').value=c.name||'';$('cm-p').value=c.phone||'';$('cm-ap').value=c.alt_phone||'';
+    $('cm-e').value=c.email||'';$('cm-ad').value=c.address||'';$('cm-ct').value=c.city||'';
+    $('cm-st').value=c.state||'';$('cm-pn').value=c.pin_code||'';$('cm-pan').value=c.pan_number||'';
+    $('cm-vr').value=c.vat_reg_no||'';$('cm-nt').value=c.notes||''; openM('m-cust');
+  }catch(e){toast('Failed','er');}
+}
+async function saveCust(){
+  const name=$('cm-n').value.trim(); if(!name){toast('Name required','er');return;}
+  try{
+    const body={name,phone:$('cm-p').value.trim(),alt_phone:$('cm-ap').value.trim(),email:$('cm-e').value.trim(),address:$('cm-ad').value.trim(),city:$('cm-ct').value.trim(),state:$('cm-st').value.trim(),pin_code:$('cm-pn').value.trim(),pan_number:$('cm-pan').value.trim(),vat_reg_no:$('cm-vr').value.trim(),notes:$('cm-nt').value.trim()};
+    eCId ? await api(`/customers/${eCId}`,{method:'PUT',body}) : await api('/customers',{method:'POST',body});
+    toast('✅ Customer saved!'); closeM('m-cust'); loadCust(); refreshCustDrop();
+  }catch(e){toast(e.message,'er');}
+}
+async function delCust(id,name){
+  if(!confirm(`Delete "${name}"?`))return;
+  try{await api(`/customers/${id}`,{method:'DELETE'});toast('Deleted');loadCust();refreshCustDrop();}
+  catch(e){toast(e.message,'er');}
+}
+async function refreshCustDrop(){
+  try{
+    const data=await api('/customers');
+    $('b-cust').innerHTML=`<option value="">Walk-in Customer</option>`+data.map(c=>`<option value="${c.id}">${c.name}${c.phone?' — '+c.phone:''}</option>`).join('');
+  }catch(e){}
+}
+
+/* ── BILLING ── */
+async function initBilling(){
+  $('b-date').value=tod(); cart=[]; payM='Cash';
+  document.querySelectorAll('.pc').forEach((c,i)=>c.classList.toggle('on',i===0));
+  ['b-disc','b-notes','b-recv'].forEach(id=>$(id).value=id==='b-disc'?'0':'');
+  $('pq').value=''; $('pres').innerHTML='';
+  renderCart(); calcT(); refreshCustDrop();
+  try{const s=await api('/settings');$('b-no').value=`${s.bill_prefix||'BILL'}-${String(s.bill_counter||1).padStart(4,'0')}`;}catch(e){}
+}
+let sTimer;
+function searchP(q){
+  clearTimeout(sTimer); if(!q.trim()){$('pres').innerHTML='';return;}
+  sTimer=setTimeout(async()=>{
+    try{
+      const data=await api(`/products?search=${encodeURIComponent(q)}`);
+      if(!data.length){$('pres').innerHTML=`<div style="padding:10px 13px;font-size:12px;color:var(--mut);">No products for "${q}"</div>`;return;}
+      $('pres').innerHTML=data.map(p=>`<div class="pr" onclick="addCart('${p.id}','${escQ(p.name)}',${p.sale_price},${p.vat_rate},${p.stock},'${p.unit}')"><div style="flex:1;"><span style="font-weight:600;">${p.name}</span> <span style="font-size:10.5px;color:var(--mut);">${p.code}</span></div><div><span style="color:var(--acc);font-weight:700;">${fmt(p.sale_price)}</span> <span style="font-size:10.5px;color:var(--mut);">${p.stock} ${p.unit}</span></div></div>`).join('');
+    }catch(e){}
+  },240);
+}
+function addCart(id,name,price,vat,stock,unit){
+  if(stock<=0){toast('Out of stock!','er');return;}
+  const ex=cart.find(x=>x.id===id);
+  if(ex){if(ex.qty>=stock){toast(`Only ${stock} available`,'er');return;}ex.qty++;}
+  else cart.push({id,name,price,vat,stock,unit,qty:1});
+  $('pq').value=''; $('pres').innerHTML=''; renderCart(); calcT();
+}
+function chgQ(id,d){const i=cart.find(x=>x.id===id);if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);renderCart();calcT();}
+function renderCart(){
+  const el=$('cart');
+  if(!cart.length){el.innerHTML=`<div style="padding:20px 13px;text-align:center;color:var(--mut);font-size:12.5px;">🛒 Cart empty — search and add products above</div>`;return;}
+  el.innerHTML=cart.map(i=>`<div class="cr"><div style="flex:1;"><div style="font-size:13px;font-weight:600;">${i.name}</div><div style="font-size:10.5px;color:var(--mut);">${fmt(i.price)} × ${i.qty} | VAT ${i.vat}%</div></div><div class="qc"><button onclick="chgQ('${i.id}',-1)">−</button><span class="qv">${i.qty}</span><button onclick="chgQ('${i.id}',1)">+</button></div><div class="mono" style="min-width:85px;text-align:right;font-size:13px;font-weight:700;">${fmt(i.price*i.qty)}</div><button class="btn br bsm" onclick="cart=cart.filter(x=>x.id!=='${i.id}');renderCart();calcT()">✕</button></div>`).join('');
+}
+function calcT(){
+  const disc=parseFloat($('b-disc').value)||0;
+  const sub=cart.reduce((a,i)=>a+i.price*i.qty,0);
+  const dA=sub*disc/100, tax=sub-dA;
+  const vat=cart.reduce((a,i)=>a+(i.price*i.qty*(1-disc/100))*(i.vat/100),0);
+  const tot=tax+vat;
+  $('s-sub').textContent=fmt(sub); $('s-dis').textContent='-'+fmt(dA);
+  $('s-tax').textContent=fmt(tax); $('s-vat').textContent=fmt(vat);
+  $('s-tot').textContent=fmt(tot); calcChg();
+}
+function calcChg(){
+  const t=parseFloat($('s-tot').textContent.replace('₹',''))||0;
+  const r=parseFloat($('b-recv').value)||0;
+  $('s-chg').textContent=fmt(Math.max(0,r-t));
+}
+function setP(el,m){document.querySelectorAll('.pc').forEach(c=>c.classList.remove('on'));el.classList.add('on');payM=m;}
+async function saveBill(){
+  if(!cart.length){toast('Cart is empty!','er');return;}
+  const btn=$('btn-sb'); btn.disabled=true; btn.innerHTML='<div class="spin"></div> Saving…';
+  try{
+    const total=parseFloat($('s-tot').textContent.replace('₹',''))||0;
+    const custId=$('b-cust').value;
+    let cName='Walk-in Customer',cPhone='',cPAN='';
+    if(custId){try{const c=await api(`/customers/${custId}`);cName=c.name||'Walk-in';cPhone=c.phone||'';cPAN=c.pan_number||'';}catch(e){}}
+    const d=await api('/sales',{method:'POST',body:{
+      bill_date:$('b-date').value,customer_id:custId||undefined,
+      customer_name:cName,customer_phone:cPhone,customer_pan:cPAN,
+      items:cart.map(i=>({product_id:i.id,quantity:i.qty})),
+      discount_pct:parseFloat($('b-disc').value)||0,
+      payment_method:payM,
+      amount_received:parseFloat($('b-recv').value)||total,
+      notes:$('b-notes').value,
+    }});
+    curBill=d; toast('✅ Bill saved!'); showBillM(d); clearBill(); initBilling();
+  }catch(e){toast(e.message,'er');}
+  finally{btn.disabled=false; btn.innerHTML='✅ Save &amp; Print Bill';}
+}
+function clearBill(){cart=[];$('b-disc').value='0';$('b-notes').value='';$('b-recv').value='';$('pq').value='';$('pres').innerHTML='';$('b-cust').value='';renderCart();calcT();}
+
+/* ── SALES ── */
+async function loadSales(){
+  const q=$('sq').value,f=$('sf').value,t=$('st').value,p=$('sp').value;
+  try{
+    const r=await api(`/sales?search=${encodeURIComponent(q)}&from_date=${f}&to_date=${t}&payment=${p}`);
+    $('sinfo').textContent=`${r.count} bills | ${fmt(r.total_amount)} | VAT: ${fmt(r.total_vat)}`;
+    const tb=$('stb');
+    if(!r.data.length){tb.innerHTML=`<tr><td colspan="10"><div class="empty"><div class="ei">💰</div><p>No sales found.</p></div></td></tr>`;return;}
+    tb.innerHTML=r.data.map(s=>`<tr>
+      <td class="mono" style="color:var(--acc);font-weight:700;">${s.bill_no}</td>
+      <td>${fmtD(s.bill_date)}</td>
+      <td>${s.customer_name}</td>
+      <td class="mono" style="font-size:11px;">${s.customer_pan||'—'}</td>
+      <td>${s.items.length}</td>
+      <td class="mono tr">${s.discount_pct>0?'-'+fmt(s.discount_amt):'—'}</td>
+      <td class="mono tw2" style="font-weight:600;">${fmt(s.total_vat)}</td>
+      <td class="mono tc" style="font-weight:700;">${fmt(s.grand_total)}</td>
+      <td><span class="badge ${s.payment_method==='Cash'?'bg-grn':s.payment_method==='UPI'?'bg-blu':'bg-yel'}">${s.payment_method}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn bgh bsm" onclick="viewSale('${s.id}')">👁️</button>
+        <button class="btn bbl bsm" style="margin-left:3px;" onclick="viewSale('${s.id}',true)">🖨️</button>
+        <button class="btn bp bsm" style="margin-left:3px;" onclick="viewVATBill('${s.id}')">📋 VAT</button>
+        <button class="btn br bsm" style="margin-left:3px;" onclick="delSale('${s.id}','${escQ(s.bill_no)}')">🗑️</button>
+      </td>
+    </tr>`).join('');
+  }catch(e){toast('Failed','er');}
+}
+async function viewSale(id,print=false){
+  try{const d=await api(`/sales/${id}`);curBill=d;showBillM(d);if(print)setTimeout(printRegBill,500);}
+  catch(e){toast('Failed','er');}
+}
+async function viewVATBill(id){
+  try{const d=await api(`/sales/${id}`);curBill=d;showVATBillM(d);}
+  catch(e){toast('Failed','er');}
+}
+async function delSale(id,no){
+  if(!confirm(`Delete bill "${no}"? Stock will be restored.`))return;
+  try{await api(`/sales/${id}`,{method:'DELETE'});toast('Deleted & stock restored');loadSales();}
+  catch(e){toast(e.message,'er');}
+}
+
+/* ── BILL HTML ── */
+function showBillM(b){
+  $('bill-ttl').textContent='🧾 Tax Invoice — '+b.bill_no;
+  $('bill-body').innerHTML=buildBill(b,SHOP);
+  openM('m-bill');
+}
+function buildBill(b,s){
+  return `<div id="print-area" style="max-width:700px;margin:0 auto;font-family:'DM Sans',Arial,sans-serif;font-size:13px;color:#111;">
+  <div style="text-align:center;padding-bottom:13px;border-bottom:2px solid #111;margin-bottom:13px;">
+    <div style="font-size:21px;font-weight:800;font-family:'Syne',sans-serif;">${s.shop_name||'My Shop'}</div>
+    ${s.owner_name?`<div style="font-size:12px;color:#555;">Prop: ${s.owner_name}</div>`:''}
+    ${s.address1?`<div style="font-size:12px;color:#555;">${s.address1}${s.address2?', '+s.address2:''}${s.city?', '+s.city:''}${s.pin_code?' - '+s.pin_code:''}</div>`:''}
+    ${s.phone?`<div style="font-size:12px;color:#555;">📞 ${s.phone}${s.email?' | ✉️ '+s.email:''}</div>`:''}
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:5px;font-size:12px;">
+      ${s.pan_number?`<span><strong>PAN:</strong> ${s.pan_number}</span>`:''}
+      ${s.vat_reg_no?`<span><strong>VAT Reg:</strong> ${s.vat_reg_no}</span>`:''}
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:13px;font-size:13px;">
+    <div><div><strong>Bill No:</strong> ${b.bill_no}</div><div><strong>Date:</strong> ${fmtD(b.bill_date)}</div><div><strong>Payment:</strong> ${b.payment_method}</div></div>
+    <div style="text-align:right;"><div style="font-weight:700;">${b.customer_name}</div>${b.customer_phone?`<div>${b.customer_phone}</div>`:''}${b.customer_pan?`<div style="font-size:12px;"><strong>PAN:</strong> ${b.customer_pan}</div>`:''}</div>
+  </div>
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px;">
+    <thead><tr style="background:#f3f4f6;font-size:12px;">
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:left;">#</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:left;">Product</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:center;">Qty</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:right;">Rate (₹)</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:center;">VAT%</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:right;">VAT Amt (₹)</th>
+      <th style="padding:7px 8px;border:1px solid #ddd;text-align:right;">Amount (₹)</th>
+    </tr></thead>
+    <tbody>${b.items.map((it,i)=>`<tr>
+      <td style="padding:7px 8px;border:1px solid #ddd;">${i+1}</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;font-weight:500;">${it.product_name}</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;text-align:center;">${it.quantity} ${it.unit}</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;text-align:right;">₹${(+it.sale_price).toFixed(2)}</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;text-align:center;">${it.vat_rate}%</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;text-align:right;">₹${(+it.vat_amount).toFixed(2)}</td>
+      <td style="padding:7px 8px;border:1px solid #ddd;text-align:right;font-weight:600;">₹${(it.line_total*(1-b.discount_pct/100)).toFixed(2)}</td>
+    </tr>`).join('')}</tbody>
+  </table>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+    <table style="min-width:270px;font-size:13px;">
+      <tr><td style="padding:4px 9px;color:#555;">Subtotal</td><td style="padding:4px 9px;text-align:right;">₹${(+b.subtotal).toFixed(2)}</td></tr>
+      ${b.discount_pct>0?`<tr><td style="padding:4px 9px;color:#555;">Discount (${b.discount_pct}%)</td><td style="padding:4px 9px;text-align:right;color:#ef4444;">-₹${(+b.discount_amt).toFixed(2)}</td></tr>`:''}
+      <tr><td style="padding:4px 9px;color:#555;">Taxable Amount</td><td style="padding:4px 9px;text-align:right;">₹${(+b.taxable_amt).toFixed(2)}</td></tr>
+      <tr><td style="padding:4px 9px;color:#555;">VAT @ 13%</td><td style="padding:4px 9px;text-align:right;color:#d97706;">₹${(+b.total_vat).toFixed(2)}</td></tr>
+      <tr style="font-size:15px;font-weight:800;border-top:2px solid #111;"><td style="padding:7px 9px;">GRAND TOTAL</td><td style="padding:7px 9px;text-align:right;">₹${(+b.grand_total).toFixed(2)}</td></tr>
+      ${b.amount_received>b.grand_total?`<tr><td style="padding:4px 9px;color:#555;">Received</td><td style="padding:4px 9px;text-align:right;">₹${(+b.amount_received).toFixed(2)}</td></tr><tr><td style="padding:4px 9px;color:#555;">Change</td><td style="padding:4px 9px;text-align:right;color:#059669;">₹${(+b.change_returned).toFixed(2)}</td></tr>`:''}
+    </table>
+  </div>
+  ${b.notes?`<div style="padding:8px 10px;background:#f9fafb;border-radius:5px;font-size:12px;color:#666;margin-bottom:11px;"><strong>Note:</strong> ${b.notes}</div>`:''}
+  ${s.upi_id||s.bank_name?`<div style="padding:9px;border:1px solid #e5e7eb;border-radius:5px;font-size:12px;color:#555;margin-bottom:11px;">${s.upi_id?`UPI: <strong>${s.upi_id}</strong> &nbsp; `:''}${s.bank_name?`Bank: <strong>${s.bank_name}</strong> | A/C: ${s.account_no} | IFSC: ${s.ifsc_code}`:''}</div>`:''}
+  <div style="text-align:center;padding-top:11px;border-top:1px dashed #ccc;font-size:12px;color:#777;">
+    <div style="font-weight:600;">${s.bill_footer||'Thank you for shopping with us!'}</div>
+    <div style="font-size:11px;margin-top:2px;">Computer generated bill. VAT @ 13%.</div>
+  </div>
+  </div>`;
+}
+function printRegBill(){
+  const el=$('print-area'); if(!el)return;
+  const w=window.open('','_blank','width=860,height=720');
+  w.document.write(`<!DOCTYPE html><html><head><title>Bill</title><link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>body{margin:22px;font-family:'DM Sans',Arial,sans-serif;}@media print{body{margin:5mm;}@page{margin:5mm;}}</style></head><body>${el.outerHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ── VAT BILL ── */
+function showVATBillM(b){$('vatbill-body').innerHTML=buildVATBill(b,SHOP);openM('m-vatbill');}
+function printVATBill(){if(curBill)showVATBillM(curBill);}
+function buildVATBill(b,s){
+  return `<div id="vat-print-area" style="max-width:700px;margin:0 auto;font-family:'DM Sans',Arial,sans-serif;font-size:13px;color:#111;">
+  <!-- Header -->
+  <div style="text-align:center;padding:14px;background:#1a2235;color:#fff;border-radius:8px 8px 0 0;margin-bottom:0;">
+    <div style="background:#f59e0b;color:#000;display:inline-block;padding:3px 14px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:8px;">VAT TAX INVOICE</div>
+    <div style="font-size:21px;font-weight:800;font-family:'Syne',sans-serif;">${s.shop_name||'My Shop'}</div>
+    ${s.owner_name?`<div style="font-size:12px;opacity:.85;">Prop: ${s.owner_name}</div>`:''}
+    ${s.address1?`<div style="font-size:12px;opacity:.8;">${s.address1}${s.address2?', '+s.address2:''}${s.city?', '+s.city:''}${s.pin_code?' - '+s.pin_code:''}</div>`:''}
+    ${s.phone?`<div style="font-size:12px;opacity:.8;">📞 ${s.phone}${s.email?' | '+s.email:''}</div>`:''}
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:6px;font-size:12px;opacity:.9;">
+      ${s.pan_number?`<span>PAN: <strong>${s.pan_number}</strong></span>`:''}
+      ${s.vat_reg_no?`<span>VAT Reg: <strong>${s.vat_reg_no}</strong></span>`:''}
+    </div>
+  </div>
+  <!-- Bill Info -->
+  <div style="display:flex;gap:10px;margin:12px 0;">
+    <div style="flex:1;background:#f9fafb;border:1px solid #e5e7eb;border-radius:7px;padding:11px 14px;">
+      <div style="font-size:10.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Invoice Details</div>
+      <div><strong>Invoice No:</strong> ${b.bill_no}</div>
+      <div><strong>Date:</strong> ${fmtD(b.bill_date)}</div>
+      <div><strong>Payment:</strong> ${b.payment_method}</div>
+    </div>
+    <div style="flex:1;background:#f9fafb;border:1px solid #e5e7eb;border-radius:7px;padding:11px 14px;">
+      <div style="font-size:10.5px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;">Bill To</div>
+      <div style="font-weight:700;font-size:14px;">${b.customer_name}</div>
+      ${b.customer_phone?`<div>${b.customer_phone}</div>`:''}
+      ${b.customer_pan?`<div style="font-size:12px;"><strong>PAN:</strong> ${b.customer_pan}</div>`:''}
+    </div>
+  </div>
+  <!-- Items -->
+  <table style="width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12.5px;">
+    <thead><tr style="background:#1a2235;color:#fff;">
+      <th style="padding:8px;border:1px solid #ddd;text-align:left;">#</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:left;">Product</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:center;">Qty</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:right;">Rate (₹)</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:right;">Taxable (₹)</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:center;">VAT %</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:right;">VAT Amt (₹)</th>
+      <th style="padding:8px;border:1px solid #ddd;text-align:right;">Total (₹)</th>
+    </tr></thead>
+    <tbody>${b.items.map((it,i)=>{
+      const lineTax=it.line_total*(1-b.discount_pct/100);
+      const itemTot=(lineTax+it.vat_amount).toFixed(2);
+      return `<tr>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;">${i+1}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;font-weight:500;">${it.product_name}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:center;">${it.quantity} ${it.unit}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:right;">₹${(+it.sale_price).toFixed(2)}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:right;">₹${lineTax.toFixed(2)}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:center;">${it.vat_rate}%</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:right;color:#d97706;font-weight:600;">₹${(+it.vat_amount).toFixed(2)}</td>
+        <td style="padding:7px 8px;border:1px solid #e5e7eb;text-align:right;font-weight:600;">₹${itemTot}</td>
+      </tr>`;
+    }).join('')}</tbody>
+    <tfoot><tr style="background:#f9fafb;font-weight:700;">
+      <td colspan="4" style="padding:8px;border:1px solid #ddd;text-align:right;">Totals →</td>
+      <td style="padding:8px;border:1px solid #ddd;text-align:right;">₹${(+b.taxable_amt).toFixed(2)}</td>
+      <td style="padding:8px;border:1px solid #ddd;text-align:center;">${VAT_RATE}%</td>
+      <td style="padding:8px;border:1px solid #ddd;text-align:right;color:#d97706;">₹${(+b.total_vat).toFixed(2)}</td>
+      <td style="padding:8px;border:1px solid #ddd;text-align:right;">₹${(+b.grand_total).toFixed(2)}</td>
+    </tfoot>
+  </table>
+  <!-- Summary Box -->
+  <div style="display:flex;gap:12px;margin-bottom:12px;">
+    <div style="flex:1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;">
+      <div style="font-size:10.5px;font-weight:700;color:#166534;text-transform:uppercase;margin-bottom:8px;">Tax Summary</div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>Subtotal</span><span>₹${(+b.subtotal).toFixed(2)}</span></div>
+      ${b.discount_pct>0?`<div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;color:#dc2626;"><span>Discount (${b.discount_pct}%)</span><span>-₹${(+b.discount_amt).toFixed(2)}</span></div>`:''}
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;"><span>Taxable Amount</span><span>₹${(+b.taxable_amt).toFixed(2)}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:13px;color:#d97706;font-weight:600;"><span>VAT @ 13%</span><span>₹${(+b.total_vat).toFixed(2)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;border-top:1px solid #bbf7d0;padding-top:8px;margin-top:4px;"><span>Grand Total</span><span>₹${(+b.grand_total).toFixed(2)}</span></div>
+    </div>
+    ${s.upi_id||s.bank_name?`<div style="flex:1;background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px;">
+      <div style="font-size:10.5px;font-weight:700;color:#9a3412;text-transform:uppercase;margin-bottom:8px;">Payment Info</div>
+      ${s.upi_id?`<div style="font-size:13px;margin-bottom:4px;">UPI: <strong>${s.upi_id}</strong></div>`:''}
+      ${s.bank_name?`<div style="font-size:13px;margin-bottom:2px;">Bank: <strong>${s.bank_name}</strong></div><div style="font-size:12px;color:#666;">A/C: ${s.account_no} | IFSC: ${s.ifsc_code}</div>`:''}</div>`:''}
+  </div>
+  <div style="text-align:center;padding-top:11px;border-top:1px dashed #ccc;font-size:12px;color:#777;">
+    <div style="font-weight:600;">${s.bill_footer||'Thank you for your business!'}</div>
+    <div style="font-size:11px;margin-top:2px;">Computer generated VAT Tax Invoice. VAT @ 13%.</div>
+  </div>
+  </div>`;
+}
+function doPrintVATBill(){
+  const el=$('vat-print-area'); if(!el)return;
+  const w=window.open('','_blank','width=860,height=760');
+  w.document.write(`<!DOCTYPE html><html><head><title>VAT Invoice</title><link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>body{margin:20px;font-family:'DM Sans',Arial,sans-serif;}@media print{body{margin:5mm;}@page{margin:5mm;}}</style></head><body>${el.outerHTML}<script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ── PURCHASES ── */
+async function loadPur(){
+  const q=$('purq').value,f=$('purf').value,t=$('purt').value;
+  try{
+    const r=await api(`/purchases?search=${encodeURIComponent(q)}&from_date=${f}&to_date=${t}`);
+    $('purinfo').textContent=`${r.count} records | ${fmt(r.total_amount)}`;
+    const tb=$('purtb');
+    if(!r.data.length){tb.innerHTML=`<tr><td colspan="10"><div class="empty"><div class="ei">🛒</div><p>No purchases yet.</p></div></td></tr>`;return;}
+    tb.innerHTML=r.data.map(p=>`<tr>
+      <td>${fmtD(p.purchase_date)}</td>
+      <td><div style="font-weight:600;">${p.supplier}</div></td>
+      <td class="mono" style="font-size:11px;">${p.supplier_pan||'—'}</td>
+      <td>${p.product_name}</td>
+      <td class="mono">${p.quantity} ${p.unit}</td>
+      <td class="mono">${fmt(p.purchase_price)}</td>
+      <td>${p.vat_rate}%</td>
+      <td class="mono tc" style="font-weight:700;">${fmt(p.total_amount)}</td>
+      <td class="mono" style="font-size:11px;">${p.invoice_no||'—'}</td>
+      <td><button class="btn br bsm" onclick="delPur('${p.id}')">🗑️</button></td>
+    </tr>`).join('');
+  }catch(e){toast('Failed','er');}
+}
+async function openPurM(){
+  try{const data=await api('/products');$('pu-pr').innerHTML=data.map(p=>`<option value="${p.id}">${p.name} (Stock: ${p.stock} ${p.unit})</option>`).join('');}catch(e){}
+  $('pu-dt').value=tod(); $('pu-v').value=VAT_RATE;
+  ['pu-inv','pu-sup','pu-pan','pu-q','pu-p','pu-nt'].forEach(id=>$(id).value='');
+  $('pu-tot').value=''; $('pu-pay').value='Cash'; openM('m-pur');
+}
+function calcPT(){
+  const q=parseFloat($('pu-q').value)||0,p=parseFloat($('pu-p').value)||0,v=parseFloat($('pu-v').value)||0;
+  $('pu-tot').value=(q*p*(1+v/100)).toFixed(2);
+}
+async function savePur(){
+  const pid=$('pu-pr').value,qty=parseFloat($('pu-q').value)||0,price=parseFloat($('pu-p').value)||0;
+  if(!pid){toast('Select product','er');return;}if(qty<=0){toast('Enter qty','er');return;}if(price<=0){toast('Enter price','er');return;}
+  const sup=$('pu-sup').value.trim(); if(!sup){toast('Supplier name required','er');return;}
+  try{
+    await api('/purchases',{method:'POST',body:{product_id:pid,quantity:qty,purchase_price:price,vat_rate:parseFloat($('pu-v').value)||VAT_RATE,supplier:sup,supplier_pan:$('pu-pan').value,invoice_no:$('pu-inv').value,purchase_date:$('pu-dt').value,payment_method:$('pu-pay').value,notes:$('pu-nt').value}});
+    toast('✅ Purchase saved & stock updated!'); closeM('m-pur'); loadPur();
+  }catch(e){toast(e.message,'er');}
+}
+async function delPur(id){
+  if(!confirm('Delete? Stock will be reversed.'))return;
+  try{await api(`/purchases/${id}`,{method:'DELETE'});toast('Deleted & stock reversed');loadPur();}
+  catch(e){toast(e.message,'er');}
+}
+
+/* ── VAT REPORT ── */
+function initVAT(){
+  const n=new Date();
+  $('vf').value=new Date(n.getFullYear(),n.getMonth(),1).toISOString().split('T')[0];
+  $('vt').value=tod(); loadVAT();
+}
+async function loadVAT(){
+  const f=$('vf').value,t=$('vt').value;
+  try{
+    const r=await api(`/reports/vat?from_date=${f}&to_date=${t}`);
+    const{summary:sm,transactions:tx}=r;
+    $('vt-tax').textContent=fmt(sm.total_taxable); $('vt-vat').textContent=fmt(sm.total_vat);
+    $('vt-tot').textContent=fmt(sm.total_sales); $('vt-cnt').textContent=`${sm.total_bills} bills`;
+    const tb=$('vattb');
+    if(!tx.length){tb.innerHTML=`<tr><td colspan="9"><div class="empty"><div class="ei">📋</div><p>No transactions.</p></div></td></tr>`;return;}
+    tb.innerHTML=tx.map(s=>`<tr>
+      <td class="mono" style="color:var(--acc);font-weight:700;">${s.bill_no}</td>
+      <td>${fmtD(s.bill_date)}</td>
+      <td>${s.customer_name}</td>
+      <td class="mono" style="font-size:11px;">${s.customer_pan||'—'}</td>
+      <td class="mono">${fmt(s.taxable_amt)}</td>
+      <td class="mono tw2" style="font-weight:600;">${fmt(s.total_vat)}</td>
+      <td class="mono tc" style="font-weight:700;">${fmt(s.grand_total)}</td>
+      <td><span class="badge ${s.payment_method==='Cash'?'bg-grn':'bg-blu'}">${s.payment_method}</span></td>
+      <td><button class="btn bp bsm" onclick="viewVATBill('${s.id}')">📋 VAT Bill</button></td>
+    </tr>`).join('');
+  }catch(e){toast('Failed','er');}
+}
+async function printVATReport(){
+  showL('Generating…');
+  try{
+    const f=$('vf').value,t=$('vt').value;
+    const r=await api(`/reports/vat?from_date=${f}&to_date=${t}`);
+    const{summary:sm,transactions:tx}=r,s=SHOP;
+    const w=window.open('','_blank','width=980,height=760');
+    w.document.write(`<!DOCTYPE html><html><head><title>VAT Report</title>
+    <style>body{margin:18px;font-family:Arial,sans-serif;font-size:13px;}table{width:100%;border-collapse:collapse;}th,td{padding:7px 9px;border:1px solid #ddd;font-size:12px;}th{background:#f3f4f6;font-weight:700;}tfoot td{font-weight:700;background:#f9fafb;}.cards{display:flex;gap:14px;margin:14px 0;}.card{flex:1;padding:11px;border:1px solid #ddd;border-radius:7px;text-align:center;}.card p{font-size:11px;color:#666;margin-bottom:3px;}.card b{font-size:17px;display:block;}@media print{body{margin:5mm;}@page{margin:5mm;}}</style>
+    </head><body>
+    <h2 style="text-align:center;margin:0 0 3px;">${s.shop_name||'My Shop'} — VAT Report</h2>
+    <p style="text-align:center;color:#666;font-size:12px;margin:0 0 3px;">Period: <strong>${fmtD(f)}</strong> to <strong>${fmtD(t)}</strong></p>
+    <div style="text-align:center;font-size:12px;margin-bottom:8px;">
+      ${s.pan_number?`PAN: <strong>${s.pan_number}</strong> &nbsp; `:''}
+      ${s.vat_reg_no?`VAT Reg: <strong>${s.vat_reg_no}</strong>`:''}
+    </div>
+    <div class="cards">
+      <div class="card"><p>Total Bills</p><b>${sm.total_bills}</b></div>
+      <div class="card"><p>Taxable Sales</p><b>₹${sm.total_taxable.toFixed(2)}</b></div>
+      <div class="card"><p>VAT @ 13%</p><b style="color:#d97706;">₹${sm.total_vat.toFixed(2)}</b></div>
+      <div class="card"><p>Total Discount</p><b style="color:#ef4444;">-₹${sm.total_discount.toFixed(2)}</b></div>
+      <div class="card"><p>Total Sales</p><b style="color:#059669;">₹${sm.total_sales.toFixed(2)}</b></div>
+    </div>
+    <table><thead><tr><th>Bill No</th><th>Date</th><th>Customer</th><th>PAN</th><th>Taxable Amt</th><th>VAT 13%</th><th>Grand Total</th><th>Payment</th></tr></thead>
+    <tbody>${tx.map(s=>`<tr><td>${s.bill_no}</td><td>${fmtD(s.bill_date)}</td><td>${s.customer_name}</td><td>${s.customer_pan||'—'}</td><td>₹${s.taxable_amt.toFixed(2)}</td><td>₹${s.total_vat.toFixed(2)}</td><td><b>₹${s.grand_total.toFixed(2)}</b></td><td>${s.payment_method}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="4">TOTAL (${sm.total_bills} bills)</td><td>₹${sm.total_taxable.toFixed(2)}</td><td>₹${sm.total_vat.toFixed(2)}</td><td>₹${sm.total_sales.toFixed(2)}</td><td></td></tr></tfoot>
+    </table>
+    <p style="text-align:center;margin-top:14px;font-size:11px;color:#888;">Generated ${new Date().toLocaleDateString('en-IN')} | ShopMaster Pro | VAT @ 13%</p>
+    <script>window.onload=()=>window.print();<\/script></body></html>`);
+    w.document.close();
+  }catch(e){toast('Failed','er');}
+  finally{hideL();}
+}
+
+/* ── EXCEL ── */
+async function dlExcel(){
+  showL('Preparing Excel…');
+  try{
+    const res=await fetch('/api/reports/download-excel',{headers:{'Authorization':'Bearer '+TK}});
+    if(!res.ok)throw new Error('Download failed');
+    const blob=await res.blob();
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url;
+    const cd=res.headers.get('content-disposition')||'';
+    a.download=cd.match(/filename="?([^"]+)"?/)?.[1]||'ShopData.xlsx';
+    a.click(); URL.revokeObjectURL(url);
+    toast('✅ Excel downloaded!');
+  }catch(e){toast('Download failed: '+e.message,'er');}
+  finally{hideL();}
+}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  $('tdate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  if(TK&&USR) startApp();
+  else $('auth').style.display='flex';
+});
+</script>
+</body>
+</html>

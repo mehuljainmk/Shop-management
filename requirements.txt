@@ -1,0 +1,5 @@
+# ShopMaster Pro — Requirements
+# Only ONE external package needed (for Excel)
+# Everything else uses Python standard library
+
+openpyxl==3.1.2
